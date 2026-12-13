@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cable Monster — Your Cable. Your Monster.</title>
+<style>
+:root{--pink:#ff2d95;--purple:#2d1b4e;--cyan:#00d4ff;--cream:#faf4ec;--lime:#b6f23a;--yellow:#ffd23f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--purple);background:var(--cream);overflow-x:hidden}
+h1,h2,h3{font-family:"Arial Black","Segoe UI Black",Impact,sans-serif;letter-spacing:-.5px;line-height:1.05}
+a{color:inherit}
+.wrap{max-width:1100px;margin:auto;padding:0 22px}
+section{padding:80px 0}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(45,27,78,.95);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:"Arial Black",sans-serif;color:#fff;font-size:20px;text-decoration:none}
+.logo b{color:var(--pink)}
+nav ul{display:flex;gap:22px;list-style:none}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+nav a:hover{color:var(--cyan)}
+@media(max-width:700px){nav ul{display:none}}
+/* hero */
+.hero{background:var(--purple);color:#fff;position:relative;overflow:hidden;padding:70px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.tag{display:inline-block;background:var(--cyan);color:var(--purple);font-weight:900;padding:6px 14px;border-radius:99px;font-size:13px;margin-bottom:18px;transform:rotate(-2deg)}
+.hero h1{font-size:clamp(44px,7vw,84px);color:var(--pink)}
+.hero h1 span{color:#fff;display:block;font-size:.5em;margin-top:12px}
+.hero p{font-size:19px;margin:22px 0 30px;max-width:460px;opacity:.9}
+.btn{display:inline-block;background:var(--pink);color:#fff;font-weight:900;padding:15px 28px;border-radius:16px;text-decoration:none;border:0;font-size:16px;cursor:pointer;box-shadow:0 6px 0 #b3005f;transition:.15s;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #b3005f}
+.btn.alt{background:var(--cyan);color:var(--purple);box-shadow:0 6px 0 #0090b0;margin-left:10px}
+.hero img{width:100%;border-radius:32px;transform:rotate(3deg);box-shadow:0 20px 60px rgba(0,0,0,.5);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(1deg) translateY(-14px)}}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.25}
+.b1{width:300px;height:300px;background:var(--pink);top:-90px;left:-80px}
+.b2{width:220px;height:220px;background:var(--cyan);bottom:-70px;right:30%}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}}
+/* marquee */
+.marq{background:var(--pink);color:#fff;font-family:"Arial Black",sans-serif;overflow:hidden;white-space:nowrap;padding:14px 0;transform:rotate(-1deg);margin:-20px -10px 0;position:relative;z-index:3}
+.marq div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* titles */
+.kicker{color:var(--pink);font-weight:900;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+h2{font-size:clamp(32px,5vw,52px);margin:10px 0 18px}
+.lead{font-size:18px;max-width:600px;opacity:.85}
+/* problem */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.card{background:#fff;border-radius:24px;padding:28px;box-shadow:0 8px 0 rgba(45,27,78,.1);transition:.2s}
+.card:hover{transform:translateY(-6px) rotate(-1deg)}
+.card .ic{font-size:40px;display:block;margin-bottom:12px}
+.card h3{font-size:21px;margin-bottom:8px}
+@media(max-width:800px){.cards{grid-template-columns:1fr}}
+/* builder */
+.build{background:var(--purple);color:#fff}
+.stage{background:rgba(255,255,255,.08);border-radius:32px;padding:36px;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.cable{display:flex;flex-direction:column;align-items:center}
+.plug{width:54px;height:62px;background:#eee;border-radius:10px 10px 4px 4px;box-shadow:inset 0 -8px 0 #bbb}
+.rings{display:flex;flex-direction:column;gap:0}
+.ring{width:70px;height:26px;border-radius:14px;background:var(--c,#ff2d95);box-shadow:inset 0 -6px 0 rgba(0,0,0,.2),inset 0 5px 0 rgba(255,255,255,.3);margin-top:-5px;transition:background .3s;animation:wob 2.4s ease-in-out infinite}
+.ring:nth-child(odd){transform:translateX(-5px)}.ring:nth-child(even){transform:translateX(5px)}
+.ring:nth-child(2){animation-delay:.1s}.ring:nth-child(3){animation-delay:.2s}.ring:nth-child(4){animation-delay:.3s}.ring:nth-child(5){animation-delay:.4s}.ring:nth-child(6){animation-delay:.5s}
+@keyframes wob{50%{margin-left:6px}}
+.wire{width:14px;height:50px;background:#eee;border-radius:0 0 8px 8px}
+.charm{font-size:56px;margin-top:-6px;animation:swing 1.8s ease-in-out infinite;transform-origin:top center;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
+@keyframes swing{50%{transform:rotate(14deg)}0%,100%{transform:rotate(-14deg)}}
+.ctrl h3{font-size:18px;margin:0 0 12px}
+.opts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.sw{width:46px;height:46px;border-radius:50%;border:4px solid transparent;cursor:pointer;transition:.15s}
+.sw.on{border-color:#fff;transform:scale(1.18)}
+.ch{font-size:30px;background:rgba(255,255,255,.12);border:3px solid transparent;border-radius:14px;width:56px;height:56px;cursor:pointer;transition:.15s}
+.ch.on{border-color:var(--cyan);background:rgba(0,212,255,.2);transform:scale(1.1)}
+.name{font-family:"Arial Black",sans-serif;font-size:22px;color:var(--yellow)}
+@media(max-width:800px){.stage{grid-template-columns:1fr}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:36px}
+.gal figure{border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 8px 0 rgba(45,27,78,.12);position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.gal figure:hover img{transform:scale(1.08)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:var(--purple);color:#fff;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:900}
+.g1{grid-column:span 4;height:340px}.g2{grid-column:span 2;height:340px}
+.g3{grid-column:span 2;height:260px}.g4{grid-column:span 2;height:260px}.g5{grid-column:span 2;height:260px}
+@media(max-width:800px){.gal{grid-template-columns:1fr 1fr}.g1,.g2,.g3,.g4,.g5{grid-column:span 2;height:240px}}
+/* steps */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.steps img{width:100%;border-radius:28px;box-shadow:0 10px 0 rgba(45,27,78,.12)}
+.step{display:flex;gap:16px;align-items:center;margin:18px 0;font-size:19px;font-weight:700}
+.step i{font-style:normal;background:var(--pink);color:#fff;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:"Arial Black";flex:none}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+/* price */
+.price{background:var(--cyan)}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.pc{background:#fff;border-radius:28px;padding:32px 26px;text-align:center;position:relative;box-shadow:0 8px 0 rgba(45,27,78,.25)}
+.pc.hot{background:var(--purple);color:#fff;transform:scale(1.04)}
+.pc .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--purple);font-weight:900;font-size:12px;padding:5px 14px;border-radius:99px;white-space:nowrap}
+.pc h3{font-size:20px}
+.pc .p{font-family:"Arial Black";font-size:40px;color:var(--pink);margin:14px 0 6px}
+.pc small{opacity:.8}
+@media(max-width:800px){.prices{grid-template-columns:1fr}.pc.hot{transform:none}}
+/* where */
+.where{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.pill{background:#fff;border-radius:99px;padding:14px 24px;font-weight:900;box-shadow:0 5px 0 rgba(45,27,78,.15)}
+/* qr */
+.qr{background:var(--purple);color:#fff;text-align:center}
+.qrbox{background:#fff;border-radius:32px;display:inline-block;padding:26px;margin:30px 0 16px;box-shadow:0 12px 0 var(--pink);transform:rotate(-2deg)}
+.qrbox img{display:block;width:240px;height:240px;image-rendering:pixelated}
+.qrbox p{color:var(--purple);font-family:"Arial Black";margin-top:10px}
+.urlrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.urlrow input{padding:13px 16px;border-radius:14px;border:0;min-width:280px;font-size:15px;font-family:inherit}
+footer{background:#1c0f33;color:#fff;text-align:center;padding:40px 22px;font-size:14px}
+footer b{color:var(--pink)}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">👾 Cable <b>Monster</b></a>
+  <ul><li><a href="#why">Why</a></li><li><a href="#build">Build yours</a></li><li><a href="#range">Range</a></li><li><a href="#price">Price</a></li><li><a href="#qr">QR</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag">🔥 Made for Egyptian Gen Z</span>
+      <h1>Cable Monster<span>Your Cable. Your Monster.</span></h1>
+      <p>Spiral armor that stops your charging cable from fraying — plus swappable monster charms to show off your style.</p>
+      <a class="btn" href="#build">Pick your monster</a><a class="btn alt" href="#qr">Get the QR</a>
+    </div>
+    <img src="img/hero.png" alt="Cable Monster packaging and protector">
+  </div>
+</header>
+
+<div class="marq"><div id="mq"></div></div>
+
+<section id="why"><div class="wrap">
+  <div class="kicker reveal">The problem</div>
+  <h2 class="reveal">Your cable is boring… and about to die.</h2>
+  <p class="lead reveal">Plain cable protectors are cheap, unbranded and fragile. We gave them a personality.</p>
+  <div class="cards">
+    <div class="card reveal"><span class="ic">😴</span><h3>Generic &amp; invisible</h3><p>Plain wraps with zero style. Every cable looks the same.</p></div>
+    <div class="card reveal"><span class="ic">💥</span><h3>Fragile &amp; limited</h3><p>Tip-biters protect only the end and leave the rest of the cord exposed.</p></div>
+    <div class="card reveal"><span class="ic">😬</span><h3>Zero personal style</h3><p>A frayed cord is not a flex on campus.</p></div>
+  </div>
+</div></section>
+
+<section class="build" id="build"><div class="wrap">
+  <div class="kicker reveal">Try it</div>
+  <h2 class="reveal">Build your monster</h2>
+  <p class="lead reveal" style="color:#fff">Pick a colour and a charm. Swap them any time — that's the whole point.</p>
+  <div class="stage reveal">
+    <div class="cable">
+      <div class="plug"></div>
+      <div class="rings" id="rings"></div>
+      <div class="wire"></div>
+      <div class="charm" id="charm">⭐</div>
+    </div>
+    <div class="ctrl">
+      <h3>Colour: <span class="name" id="cname">Monster Pink</span></h3>
+      <div class="opts" id="colors"></div>
+      <h3>Charm</h3>
+      <div class="opts" id="charms"></div>
+      <a class="btn" href="#price">Lock it in →</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="range"><div class="wrap">
+  <div class="kicker reveal">The range</div>
+  <h2 class="reveal">Collect them all</h2>
+  <div class="gal">
+    <figure class="g1 reveal"><img src="img/packs.png" alt="Six collections"><figcaption>6 colour-coded collections</figcaption></figure>
+    <figure class="g2 reveal"><img src="img/closeup.png" alt="Close-up"><figcaption>Spiral armor</figcaption></figure>
+    <figure class="g3 reveal"><img src="img/desk.png" alt="Gaming desk"><figcaption>Gamer approved</figcaption></figure>
+    <figure class="g4 reveal"><img src="img/charms.png" alt="Charm packs"><figcaption>Charm packs</figcaption></figure>
+    <figure class="g5 reveal"><img src="img/gamer.png" alt="Student with Cable Monster"><figcaption>Campus ready</figcaption></figure>
+  </div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap steps">
+  <div>
+    <div class="kicker reveal">So easy</div>
+    <h2 class="reveal">3 steps. 10 seconds.</h2>
+    <div class="step reveal"><i>1</i>Start from the plug end</div>
+    <div class="step reveal"><i>2</i>Twist the protector along the cable</div>
+    <div class="step reveal"><i>3</i>Clip on your charm — all set!</div>
+  </div>
+  <img class="reveal" src="img/howto.png" alt="How to use">
+</div></section>
+
+<section class="price" id="price"><div class="wrap">
+  <div class="kicker reveal" style="color:var(--purple)">Student-friendly prices</div>
+  <h2 class="reveal">Cheaper than a new cable.</h2>
+  <p class="lead reveal">Replacing an original cable costs way more. Protect the one you already have.</p>
+  <div class="prices">
+    <div class="pc reveal"><h3>Standard Wrap</h3><div class="p">EGP 149</div><small>Spiral armor + 1 clip-on charm</small></div>
+    <div class="pc hot reveal"><span class="badge">⭐ MOST LOVED</span><h3>Special Editions</h3><div class="p">EGP 159–179</div><small>Gaming, anime &amp; fantasy themes</small></div>
+    <div class="pc reveal"><h3>Charm Packs</h3><div class="p">EGP 39–59</div><small>Swap your vibe any day</small></div>
+  </div>
+  <h2 class="reveal" style="margin-top:60px;font-size:32px">Where to find us</h2>
+  <div class="where reveal"><span class="pill">🛒 Our online store</span><span class="pill">📱 Instagram / TikTok shop</span><span class="pill">📦 Amazon &amp; Noon</span><span class="pill">🏬 B.TECH &amp; 2B</span></div>
+</div></section>
+
+<section class="qr" id="qr"><div class="wrap">
+  <div class="kicker">Scan me</div>
+  <h2>Pick yours — scan the QR</h2>
+  <p class="lead" style="margin:auto;color:#fff">Point your camera and the monster is in your pocket.</p>
+  <div class="qrbox"><img id="qrimg" alt="QR code"><p>@cablemonster.eg</p></div>
+  <div class="urlrow">
+    <input id="url" placeholder="Paste your website link here">
+    <button class="btn" id="make">Update QR</button>
+    <a class="btn alt" id="dl" download="cable-monster-qr.png" href="#">Download PNG</a>
+  </div>
+  <p style="margin-top:14px;font-size:13px;opacity:.7">The QR points to this page's address automatically once the site is online. Opening the file locally? Paste the final link above.</p>
+</div></section>
+
+<footer><b>Cable Monster</b> · Your Cable. Your Monster. · @cablemonster.eg<br>BUS 1410 student project — Fall 2026</footer>
+
+<script src="qrcode.js"></script>
+<script>
+// marquee
+const words=['PROTECT','PERSONALIZE','COLLECT','SWAP','FLEX'];
+document.getElementById('mq').innerHTML=(words.map(w=>w+' 👾 ').join('')).repeat(8);
+// builder
+const cols=[['Monster Pink','#ff2d95'],['Volt Cyan','#00d4ff'],['Sakura Pink','#ff9ecb'],['Potion Violet','#9b5cff'],['Stone','#b9b0a5'],['Volt Lime','#b6f23a']];
+const chs=['⭐','🎮','🎧','🌸','⚔️','🧙'];
+const rings=document.getElementById('rings');
+for(let i=0;i<6;i++){rings.insertAdjacentHTML('beforeend','<div class="ring"></div>')}
+const cEl=document.getElementById('colors'),hEl=document.getElementById('charms');
+cols.forEach((c,i)=>{const b=document.createElement('button');b.className='sw'+(i?'':' on');b.style.background=c[1];b.title=c[0];b.onclick=()=>{[...cEl.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');rings.style.setProperty('--c',c[1]);document.getElementById('cname').textContent=c[0]};cEl.appendChild(b)});
+chs.forEach((c,i)=>{const b=document.createElement('button');b.className='ch'+(i?'':' on');b.textContent=c;b.onclick=()=>{[...hEl.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('charm').textContent=c};hEl.appendChild(b)});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// QR
+const inp=document.getElementById('url'),img=document.getElementById('qrimg'),dl=document.getElementById('dl');
+function makeQR(){
+  const v=(inp.value||'').trim()||'https://cablemonster.eg';
+  const q=qrcode(0,'M');q.addData(v);q.make();
+  const src=q.createDataURL(10,4);img.src=src;dl.href=src;
+}
+if(location.protocol.startsWith('http'))inp.value=location.href.split('#')[0];
+document.getElementById('make').onclick=makeQR;
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')makeQR()});
+makeQR();
+</script>
+</body>
+</html>
