@@ -239,7 +239,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 // QR
 const inp=document.getElementById('url'),img=document.getElementById('qrimg'),dl=document.getElementById('dl');
 function makeQR(){
-  const v=(inp.value||'').trim()||'https://cablemonster.eg';
+  const v=(inp.value||'').trim()||'https://hazemharpy.github.io/cable-monster/';
   const q=qrcode(0,'M');q.addData(v);q.make();
   const src=q.createDataURL(10,4);img.src=src;dl.href=src;
 }
