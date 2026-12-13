@@ -162,7 +162,7 @@ footer b{color:var(--pink)}
     <div class="ctrl">
       <h3>Colour: <span class="name" id="cname">Monster Pink</span></h3>
       <div class="opts" id="colors"></div>
-      <h3>Charm</h3>
+      <h3>Charm: <span class="name" id="chname">Star</span></h3>
       <div class="opts" id="charms"></div>
       <a class="btn" href="#price">Lock it in →</a>
     </div>
@@ -227,12 +227,12 @@ const words=['PROTECT','PERSONALIZE','COLLECT','SWAP','FLEX'];
 document.getElementById('mq').innerHTML=(words.map(w=>w+' 👾 ').join('')).repeat(8);
 // builder
 const cols=[['Monster Pink','#ff2d95'],['Volt Cyan','#00d4ff'],['Sakura Pink','#ff9ecb'],['Potion Violet','#9b5cff'],['Stone','#b9b0a5'],['Volt Lime','#b6f23a']];
-const chs=['⭐','🎮','🎧','🌸','⚔️','🧙','🦸','🦇','⚡','🛡️','🕷️','🦹'];
+const chs=[['⭐','Star'],['🎮','Gamer'],['🎧','Headphones'],['🌸','Sakura'],['⚔️','Sword'],['🧙','Wizard'],['🕷️','Spider-Man'],['🕸️','Spider-Gwen'],['💪','Hulk'],['🤖','Iron Man'],['🛡️','Captain America'],['🔨','Thor'],['🐆','Black Panther'],['🦇','Batman'],['🦸','Superman']];
 const rings=document.getElementById('rings');
 for(let i=0;i<6;i++){rings.insertAdjacentHTML('beforeend','<div class="ring"></div>')}
 const cEl=document.getElementById('colors'),hEl=document.getElementById('charms');
 cols.forEach((c,i)=>{const b=document.createElement('button');b.className='sw'+(i?'':' on');b.style.background=c[1];b.title=c[0];b.onclick=()=>{[...cEl.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');rings.style.setProperty('--c',c[1]);document.getElementById('cname').textContent=c[0]};cEl.appendChild(b)});
-chs.forEach((c,i)=>{const b=document.createElement('button');b.className='ch'+(i?'':' on');b.textContent=c;b.onclick=()=>{[...hEl.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('charm').textContent=c};hEl.appendChild(b)});
+chs.forEach((c,i)=>{const b=document.createElement('button');b.className='ch'+(i?'':' on');b.textContent=c[0];b.title=c[1];b.onclick=()=>{[...hEl.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('charm').textContent=c[0];document.getElementById('chname').textContent=c[1]};hEl.appendChild(b)});
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
